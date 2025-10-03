@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabel Nilai Siswa</title>
+</head>
+<body>
+  <h1>Tabel Nilai Siswa</h1>
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>No</th>
+      <th>Nama Siswa</th>
+      <th>Tugas</th>
+      <th>UTS</th>
+      <th>UAS</th>
+      <th>NA</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Asep</td>
+      <td class="tugas">80</td>
+      <td class="uts">95</td>
+      <td class="uas">85</td>
+      <td class="na"></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Iwan</td>
+      <td class="tugas">75</td>
+      <td class="uts">75</td>
+      <td class="uas">90</td>
+      <td class="na"></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Cepi</td>
+      <td class="tugas">70</td>
+      <td class="uts">80</td>
+      <td class="uas">90</td>
+      <td class="na"></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Agus</td>
+      <td class="tugas">65</td>
+      <td class="uts">40</td>
+      <td class="uas">50</td>
+      <td class="na"></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Dadang</td>
+      <td class="tugas">60</td>
+      <td class="uts">70</td>
+      <td class="uas">60</td>
+      <td class="na"></td>
+    </tr>
+  </table>
+
+  <script>
+    // Ambil semua baris siswa
+    const rows = document.querySelectorAll("table tr");
+
+    // Loop setiap baris, mulai dari index 1 (karena index 0 itu header)
+    for (let i = 1; i < rows.length; i++) {
+      const tugas = parseFloat(rows[i].querySelector(".tugas").textContent);
+      const uts = parseFloat(rows[i].querySelector(".uts").textContent);
+      const uas = parseFloat(rows[i].querySelector(".uas").textContent);
+
+      // Hitung NA
+      const na = (0.4 * tugas) + (0.3 * uts) + (0.3 * uas);
+
+      // Tampilkan ke kolom NA
+      rows[i].querySelector(".na").textContent = na.toFixed(1);
+    }
+  </script>
+</body>
+</html>
